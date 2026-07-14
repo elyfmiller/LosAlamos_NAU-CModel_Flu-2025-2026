@@ -57,17 +57,11 @@ seeds the adaptive-MCMC run.
 | `figures/`     | per-state fit montage + example fits |
 | `config.py`    | central path configuration (auto-detects the repo; override via env vars) |
 
-## Fitting targets and the backfill caveat
+## Fitting targets
 
 `exp_files/*.exp` are weekly influenza hospital admissions per jurisdiction, indexed from
 **week 0 = MMWR epiweek 26/2025 (week ending 2025-06-28)** through **2026-05-30** (49 weeks). They are
-derived from the FluSight hub's **final** `target-hospital-admissions.csv`.
-
-> **Backfill.** These targets are the fully-revised, end-of-season values. The real-time weekly
-> submissions in `submissions/` were made against provisional snapshots that under-counted the most
-> recent weeks (median ≈ 3%, up to +35% for individual week/state pairs). Models re-fit against these
-> final targets will therefore differ slightly from what was submitted in real time. Note that `scaled`
-> is a *constant* and does **not** correct backfill (that would require a time-varying term).
+derived from the FluSight hub's final `target-hospital-admissions.csv`.
 
 ## Running the pipeline
 
@@ -91,15 +85,6 @@ Typical flow:
 
 `scripts/110624_everything.py` bundles the mass file-management helpers: generate per-state model/conf
 files from the templates, add `beta` steps + parameters, and propagate MLEs into `starting_params`.
-
-## Season notes & known limitations
-
-- **Puerto Rico** is a persistent misfit for this temperate single-winter-wave SIR — it shows
-  year-round circulation (an elevated summer baseline and a sustained tail) that additional `beta`
-  phases do not resolve. Kept 2-phase and flagged for different treatment.
-- The **US** row in each submission is aggregated across states in `PyBNF_to_CDC_121524.py`.
-- Only the `wk inc flu hosp` quantile target is produced; the optional FluSight targets
-  (rate-change, peak, ED-visit) are not.
 
 ## Contributors
 
