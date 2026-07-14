@@ -63,7 +63,7 @@ seeds the adaptive-MCMC run.
 **week 0 = MMWR epiweek 26/2025 (week ending 2025-06-28)** through **2026-05-30** (49 weeks). They are
 derived from the FluSight hub's **final** `target-hospital-admissions.csv`.
 
-> ⚠️ **Backfill.** These targets are the fully-revised, end-of-season values. The real-time weekly
+> **Backfill.** These targets are the fully-revised, end-of-season values. The real-time weekly
 > submissions in `submissions/` were made against provisional snapshots that under-counted the most
 > recent weeks (median ≈ 3%, up to +35% for individual week/state pairs). Models re-fit against these
 > final targets will therefore differ slightly from what was submitted in real time. Note that `scaled`
@@ -103,10 +103,13 @@ files from the templates, add `beta` steps + parameters, and propagate MLEs into
 
 ## Contributors
 
-Ye Chen, Richard Posner, Jaechoul Lee, Joseph R. Mihaljevic, Avery Drennan, William Scott Hlavacek,
-Yen Ting Lin, Abhishek Mallela, Colin James Grosvenor, Bria Jayde Fiebiger, Kylie Ann Geist,
-Ely Finn Miller, Amir Aman Gill, Y-Minh B. Truong, Ozbej Bernik, Maya Baltz, Adam Smart.
-See `model-metadata/LosAlamos_NAU-CModel_Flu.yml` for affiliations and contacts.
+**Northern Arizona University:** Ely Finn Miller, Ye Chen, Richard Posner, Jaechoul Lee,
+Joseph R Mihaljevic, Avery Drennan, Colin James Grosvenor, Bria Jayde Fiebiger, Kylie Ann Geist,
+Amir Aman Gill, Y-Minh B Truong, Ozbej Bernik, Maya Baltz, Adam Smart.
+
+**Los Alamos National Laboratory:** William Scott Hlavacek, Yen Ting Lin, Abhishek Mallela.
+
+See `model-metadata/LosAlamos_NAU-CModel_Flu.yml` for contacts.
 
 ## License
 
