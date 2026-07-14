@@ -1,0 +1,83 @@
+begin model
+begin parameters###
+
+###-adjustable parameter values (5-phase piecewise-constant beta)-###
+b0 b0__FREE # transmission rate, phase 0 (pre-season baseline)
+b1 b1__FREE # transmission rate, phase 1 (seasonal rise / first wave)
+b2 b2__FREE # transmission rate, phase 2 (first peak / inter-wave trough)
+b3 b3__FREE # transmission rate, phase 3 (second wave)
+b4 b4__FREE # transmission rate, phase 4 (decline / forecast tail)
+t0 t0__FREE # onset offset (weeks) before phase 0 begins
+t1 t1__FREE # duration of phase 0 (weeks)
+t2 t2__FREE # duration of phase 1 (weeks)
+t3 t3__FREE # duration of phase 2 (weeks)
+t4 t4__FREE # duration of phase 3 (weeks)
+mult mult__FREE # dimensionless scaler from model incidence to reported admissions
+gamma gamma__FREE # removal (recovery) rate
+r r__FREE # negative-binomial sampling/dispersion parameter for AMCMC
+scaled 2e3 # per-state fixed hospitalization scale (set per state)
+
+###-settings for fixed parameter values-###
+I0 5.911678927555184121e-02 # initial infected fraction, 0 < I0 < 1
+
+end parameters###
+
+begin molecule types###
+
+S() # (number of susceptible persons)/(initial number of susceptible persons)
+I() # (number of infected persons)/(initial number of susceptible persons)
+R()
+counter()
+
+end molecule types###
+
+begin seed species###
+S() 1
+I() I0
+R() 0
+end seed species
+
+begin observables
+Molecules S S()
+Molecules I I()
+Molecules R R()
+Molecules t counter()
+
+end observables###
+
+begin functions###
+
+###-time-dependent beta (piecewise-constant, 5 phases)-###
+# Phase boundaries are cumulative: t0, t0+t1, t0+t1+t2, t0+t1+t2+t3, t0+t1+t2+t3+t4.
+# The final phase (b4) governs weeks beyond the last boundary, i.e. the forecast horizon.
+beta()=if(t>=t0 && t<t0+t1,b0,\
+if(t>=t0+t1 && t<t0+t1+t2,b1,\
+if(t>=t0+t1+t2 && t<t0+t1+t2+t3,b2,\
+if(t>=t0+t1+t2+t3 && t<t0+t1+t2+t3+t4,b3,\
+if(t>=t0+t1+t2+t3+t4,b4,\
+0)))))
+
+###-weekly hospitalizations (incidence * reporting scale)-###
+H_weekly()=I*S*mult*beta()*scaled
+
+end functions###
+
+begin reaction rules###
+
+# timer (counter increments at rate 1 so observable t tracks simulation weeks)
+0->counter() 1
+# infection
+S()+I()->I()+I() beta()
+# removal
+I()->R() gamma
+
+end reaction rules###
+
+end model
+
+begin actions###
+
+generate_network({overwrite=>1})
+simulate({suffix=>"Arizona_flu",method=>"ode",t_start=>0,t_end=>48,n_steps=>48,print_functions=>1})
+
+end actions###

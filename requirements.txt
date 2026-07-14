@@ -1,0 +1,7 @@
+pybnf
+bionetgen
+numpy
+scipy
+pandas
+matplotlib
+pymmwr

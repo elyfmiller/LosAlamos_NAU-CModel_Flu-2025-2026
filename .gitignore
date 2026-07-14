@@ -1,0 +1,21 @@
+# PyBNF / BioNetGen run outputs (large; regenerate locally)
+results/
+*.gdat
+*.cdat
+*.net
+*.bp
+*_gen_net.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# PyBNF run logs
+bnf_*.log
+*.log
